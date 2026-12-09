@@ -30,6 +30,10 @@ jobs:
           test -s app.js
           test -s interaction-utils.js
           test -s avatar.js
+          test -s assets/him.webp
+          test -s assets/her.webp
+          test -s assets/him-expressions.webp
+          test -s assets/her-expressions.webp
           node --check app.js
           node --check interaction-utils.js
           node --check avatar.js
@@ -40,6 +44,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css app.js interaction-utils.js avatar.js _site/
+          cp -r assets _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

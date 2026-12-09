@@ -3,25 +3,16 @@
 const U=globalThis.LoveLoopUtils,R=globalThis.AvatarRenderer,$=id=>document.getElementById(id);
 const choose=$("chooseScreen"),question=$("questionScreen"),result=$("resultScreen"),yes=$("yes"),no=$("no"),avatar=$("avatar"),resultAvatar=$("resultAvatar"),canvas=$("confetti"),wall=$("yesWall");
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
-let phase="choose",role=null,other=null,clicks=0,emotion="neutral",reactionTime=0,start=performance.now(),gaze={x:0,y:0},frame=0,confettiFrame=0;
+let phase="choose",role=null,other=null,clicks=0,emotion="neutral",confettiFrame=0;
 function fitCanvas(el){const rect=el.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.round(rect.width*dpr)),h=Math.max(1,Math.round(rect.height*dpr));if(el.width!==w||el.height!==h){el.width=w;el.height=h;}return {w,h};}
-function paint(el,who,state,t=0,g={x:0,y:0},react=0,still=true){const {w,h}=fitCanvas(el),c=el.getContext("2d");if(c)R.drawAvatar(c,w,h,who,state,t,g,react,still);}
-function previews(){if(phase!=="choose")return;paint($("previewHim"),"him","neutral");paint($("previewHer"),"her","hopeful");}
-function render(now=performance.now()){
- if(phase==="choose"){previews();return;}
- const active=phase==="question"?avatar:resultAvatar,elapsed=(now-start)/1000,react=motion.matches?0:Math.max(0,1-(now-reactionTime)/520);
- paint(active,other,emotion,elapsed,phase==="question"?gaze:{x:0,y:0},react,motion.matches);
-}
-function tick(now){frame=0;if(phase==="choose"||document.hidden||motion.matches)return;render(now);frame=requestAnimationFrame(tick);}
-function stopLoop(){if(frame)cancelAnimationFrame(frame);frame=0;}
-function refresh(){stopLoop();render();if(phase!=="choose"&&!motion.matches&&!document.hidden)frame=requestAnimationFrame(tick);}
+function render(){if(phase!=="choose"&&other)R.setAvatar(phase==="question"?avatar:resultAvatar,other,emotion);}
 function show(next){phase=next;choose.hidden=next!=="choose";question.hidden=next!=="question";result.hidden=next!=="result";}
 function begin(selected){
  if(phase!=="choose")return;const target=U.otherRole(selected);if(!target)return;
- role=selected;other=target;clicks=0;emotion="neutral";reactionTime=0;start=performance.now();gaze={x:0,y:0};
+ role=selected;other=target;clicks=0;emotion="neutral";
  $("avatarStage").dataset.role=other;$("dialogue").textContent=U.reactionAt(0,other).line;
  applyButtons(0);
- show("question");$("questionTitle").focus({preventScroll:true});refresh();
+ show("question");$("questionTitle").focus({preventScroll:true});render();
 }
 function applyButtons(count){
  const s=U.buttonState(count);
@@ -36,7 +27,7 @@ function applyButtons(count){
 function reject(){
  if(phase!=="question"||!U.buttonState(clicks).noVisible)return;
  clicks++;
- const next=U.reactionAt(clicks,other);emotion=next.id;reactionTime=performance.now();
+ const next=U.reactionAt(clicks,other);emotion=next.id;
  $("dialogue").textContent=next.line;
  applyButtons(clicks);
  render();
@@ -56,20 +47,17 @@ function confetti(){
 function fillWall(){wall.replaceChildren();const rect=result.getBoundingClientRect(),cols=Math.max(1,Math.floor(rect.width/112)),rows=Math.max(1,Math.ceil(rect.height/65));const frag=document.createDocumentFragment();for(let i=0;i<cols*rows;i++){const word=document.createElement("span");word.textContent="YES!";word.style.setProperty("--delay",Math.min(.8,(i%16)*.045)+"s");frag.append(word);}wall.append(frag);}
 function finishYes(){
  if(phase!=="question")return;
- emotion="happy";start=performance.now();reactionTime=0;
+ emotion="happy";
  question.classList.remove("takeover");
  $("resultTitle").textContent="YES!";
  $("resultLine").textContent="I knew it!";
- show("result");wall.hidden=false;fillWall();$("resultTitle").focus({preventScroll:true});refresh();confetti();
+ show("result");wall.hidden=false;fillWall();$("resultTitle").focus({preventScroll:true});render();confetti();
 }
-function reset(){stopLoop();stopConfetti();wall.replaceChildren();wall.hidden=true;role=null;other=null;clicks=0;emotion="neutral";applyButtons(0);show("choose");previews();$("chooseTitle").focus({preventScroll:true});}
+function reset(){stopConfetti();wall.replaceChildren();wall.hidden=true;role=null;other=null;clicks=0;emotion="neutral";applyButtons(0);show("choose");$("chooseTitle").focus({preventScroll:true});}
 $("chooseHim").addEventListener("click",()=>begin("him"));$("chooseHer").addEventListener("click",()=>begin("her"));
 $("back").addEventListener("click",reset);yes.addEventListener("click",finishYes);no.addEventListener("click",reject);$("replay").addEventListener("click",reset);
-document.addEventListener("pointermove",e=>{if(phase!=="question"||e.pointerType!=="mouse"||motion.matches)return;const rect=avatar.getBoundingClientRect();gaze={x:U.clamp((e.clientX-rect.left-rect.width/2)/32,-5,5),y:U.clamp((e.clientY-rect.top-rect.height*.42)/45,-3,3)};},{passive:true});
-document.documentElement.addEventListener("pointerleave",()=>{gaze={x:0,y:0};},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&phase!=="choose"){e.preventDefault();reset();}});
-window.addEventListener("resize",()=>{if(phase==="result")fillWall();render();},{passive:true});
-motion.addEventListener("change",()=>{if(motion.matches)stopConfetti();refresh();});
-document.addEventListener("visibilitychange",()=>{if(document.hidden){stopLoop();stopConfetti();}else refresh();});
-previews();
+window.addEventListener("resize",()=>{if(phase==="result")fillWall();},{passive:true});
+motion.addEventListener("change",()=>{if(motion.matches)stopConfetti();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopConfetti();});
 })();

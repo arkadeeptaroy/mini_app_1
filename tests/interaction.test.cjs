@@ -35,27 +35,39 @@ test('role selection shows the counterpart',()=>{
  assert.equal(U.otherRole('her'),'him');
  assert.equal(U.otherRole('invalid'),null);
 });
-test('every repeated interaction changes expression and dialogue',()=>{
- const renderer=require('../avatar.js');
+test('each visible interaction selects a distinct raster pose and line',()=>{
+ const R=require('../avatar.js');
  for(const role of ['him','her']){
   let previous=U.reactionAt(0,role);
-  for(let i=1;i<=100;i++){
+  for(let i=1;i<=8;i++){
    const next=U.reactionAt(i,role);
-   assert.notEqual(next.id,previous.id);
-   assert.notEqual(next.line,previous.line);
-   assert.ok(renderer.expressions.includes(next.id));
-   assert.ok(next.line.length>0);
-   previous=next;
+   assert.notEqual(next.id,previous.id);assert.notEqual(next.line,previous.line);
+   assert.equal(R.assetFor(role,next.id).index,i-1);previous=next;
   }
+  assert.deepEqual(U.reactionAt(100,role),U.reactionAt(8,role));
  }
 });
 test('each role has distinct dialogue',()=>{
- for(let n=0;n<=11;n++)assert.notEqual(U.reactionAt(n,'him').line,U.reactionAt(n,'her').line);
+ for(let n=0;n<=8;n++)assert.notEqual(U.reactionAt(n,'him').line,U.reactionAt(n,'her').line);
 });
 
-test('renderer draws every expression for both role palettes without invalid geometry',()=>{
- const R=require('../avatar.js'),gradient={addColorStop(){}};
- const checked=()=>{};
- const canvas={clearRect:checked,save:checked,restore:checked,translate:checked,scale:checked,rotate:checked,beginPath:checked,fill:checked,stroke:checked,moveTo:checked,lineTo:checked,quadraticCurveTo:checked,bezierCurveTo:checked,closePath:checked,ellipse(x,y,rx,ry){assert.ok(Number.isFinite(rx)&&Number.isFinite(ry)&&rx>0&&ry>0);},createRadialGradient(x1,y1,r1,x2,y2,r2){assert.ok(r1>=0&&r2>0);return gradient;}};
- for(const role of ['him','her'])for(const state of R.expressions){R.drawAvatar(canvas,320,340,role,state,1.3,{x:4,y:-2},.4,false);R.drawAvatar(canvas,320,340,role,state,0,{x:0,y:0},0,true);}
+test('raster assets exist and atlas coordinates are valid',()=>{
+ const fs=require('node:fs'),path=require('node:path'),R=require('../avatar.js');
+ for(const role of ['him','her'])for(const state of R.expressions){
+  const f=R.assetFor(role,state),data=fs.readFileSync(path.join(__dirname,'..',f.src.split('?')[0]));
+  assert.equal(data.toString('ascii',0,4),'RIFF');assert.equal(data.toString('ascii',8,12),'WEBP');
+  assert.ok(f.col>=0&&f.col<=2&&f.row>=0&&f.row<=2);
+ }
+ assert.equal(R.assetFor('him','neutral').sprite,false);
+ assert.equal(R.assetFor('her','happy').index,8);
+});
+test('DOM sprite switches the asset and frame',()=>{
+ const R=require('../avatar.js'),attrs={},props={};
+ const img={getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v};
+ const el={dataset:{},querySelector:()=>img,style:{setProperty:(k,v)=>props[k]=v}};
+ R.setAvatar(el,'her','teary');assert.equal(el.dataset.sprite,'true');
+ assert.equal(attrs.src,'assets/her-expressions.webp?v=raster-plush-5');
+ assert.equal(parseFloat(props['--sprite-x']),-100/3);assert.equal(parseFloat(props['--sprite-y']),-200/3);
+ R.setAvatar(el,'him','neutral');assert.equal(el.dataset.sprite,'false');
+ assert.equal(attrs.src,'assets/him.webp?v=raster-plush-5');
 });

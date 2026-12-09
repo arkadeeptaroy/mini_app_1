@@ -61,3 +61,36 @@ h1{font-size:clamp(1.75rem,5.8vw,2.25rem);line-height:1.12;letter-spacing:-.045e
 @keyframes takeover-in{from{opacity:.65;clip-path:inset(35% 30% 35% 30% round 32px)}to{opacity:1;clip-path:inset(0 round 0)}}
 @media(max-height:570px){.question-screen.takeover .avatar-stage{top:36px;height:clamp(70px,23svh,125px)}.question-screen.takeover .dialogue{bottom:max(12px,5svh)}.question-screen.takeover .answer.yes{font-size:clamp(4rem,24svh,10rem)}.answer.yes{font-size:min(var(--yes-size,1.1rem),9svh)}}
 @media(prefers-reduced-motion:reduce){.question-screen.takeover .answer.yes{animation:none!important}.answer.no span{transition:none!important}}
+
+/* Raster portraits and illustrated expression atlases. */
+.preview{width:100%;max-width:176px;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 5px 5px #64412c1c)}
+.avatar-stage{height:clamp(180px,36svh,320px)}
+.avatar-stage:before{top:6%;width:clamp(146px,31svh,280px)}
+.avatar.raster-avatar{width:auto;max-width:100%;height:100%;aspect-ratio:1;flex:0 1 auto;position:relative;display:block}
+.raster-avatar{transform-origin:50% 88%}
+.raster-window{width:100%;height:100%;position:relative;overflow:hidden;isolation:isolate}
+.raster-window img{display:block;position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;max-width:none;user-select:none;-webkit-user-drag:none}
+.raster-avatar[data-sprite="true"] .raster-window img{width:300%;height:300%;object-fit:fill;transform:translate(var(--sprite-x,0%),var(--sprite-y,0%))}
+.raster-avatar[data-emotion="neutral"]{animation:plush-breathe 2.7s ease-in-out infinite}
+.raster-avatar[data-emotion="surprised"]{animation:plush-startled .52s ease both}
+.raster-avatar[data-emotion="skeptical"]{animation:plush-tilt .55s ease-in-out both}
+.raster-avatar[data-emotion="pout"]{animation:plush-pout .55s ease both}
+.raster-avatar[data-emotion="flustered"]{animation:plush-fluster .6s ease both}
+.raster-avatar[data-emotion="sad"]{animation:plush-droop .62s ease both}
+.raster-avatar[data-emotion="grumpy"]{animation:plush-shake .46s ease both}
+.raster-avatar[data-emotion="pleading"]{animation:plush-plead 1.35s ease-in-out infinite}
+.raster-avatar[data-emotion="teary"]{animation:plush-teary .78s ease-in-out infinite}
+.raster-avatar[data-emotion="happy"]{animation:plush-happy .78s ease-in-out infinite}
+.result-avatar.raster-avatar{width:min(55vw,250px);height:auto;aspect-ratio:1}
+@keyframes plush-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.015)}}
+@keyframes plush-startled{0%{transform:scale(.94,1.04)}40%{transform:translateY(-11px) scale(1.04,.98)}100%{transform:scale(1)}}
+@keyframes plush-tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes plush-pout{0%,100%{transform:scale(1)}50%{transform:scale(1.035,.965) translateY(3px)}}
+@keyframes plush-fluster{0%,100%{transform:rotate(0)}30%{transform:rotate(5deg)}65%{transform:rotate(-4deg)}}
+@keyframes plush-droop{0%{transform:translateY(-4px)}70%{transform:translateY(4px) scale(1.015,.985)}100%{transform:translateY(0)}}
+@keyframes plush-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes plush-plead{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-3px)}}
+@keyframes plush-teary{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px) scale(1.008)}}
+@keyframes plush-happy{0%,100%{transform:translateY(0) scale(1.02,.98)}50%{transform:translateY(-10px) scale(.99,1.02)}}
+@media(max-height:570px){.avatar-stage{height:clamp(110px,31svh,160px)}.avatar-stage:before{width:clamp(100px,29svh,150px)}.preview{max-width:120px}.result-avatar.raster-avatar{width:min(30vh,140px)}}
+@media(prefers-reduced-motion:reduce){.raster-avatar{animation:none!important}}
