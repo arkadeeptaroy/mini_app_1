@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#fdf8f3">
-<meta name="description" content="A playful little interactive question featuring Bubu and Dudu.">
-<meta property="og:title" content="Do You Love Me?">
-<meta property="og:description" content="A playful little interactive question featuring Bubu and Dudu.">
+<meta name="description" content="A vanilla JavaScript experiment in state-driven SVG animation, responsive interaction and canvas rendering.">
+<meta property="og:title" content="mini_app_1 — SVG Interaction Experiment">
+<meta property="og:description" content="State-driven SVG animation and event-driven interface behaviour, built with vanilla JavaScript.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://arkadeeptaroy.github.io/mini_app_1/image.png">
-<title>Do You Love Me?</title>
+<title>SVG Interaction Experiment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
@@ -19,13 +18,91 @@
 </head>
 <body>
 <main class="card" id="mainCard">
-  <div class="characters">
-    <div class="character-wrap">
-      <div class="bubble" id="bubuBubble" aria-hidden="true"></div>
-      <div class="bubble" id="duduBubble" aria-hidden="true"></div>
-      <img src="image.png" class="main-img" id="mainImg" alt="Bear and panda">
-    </div>
-  </div>
+  <div class="characters character-pair" aria-hidden="true"><div class="character bear" id="leftCharacter" data-emotion="neutral">
+<span class="bubble" id="leftCharacterBubble" aria-hidden="true"></span>
+<svg class="character-svg" viewBox="0 0 176 188" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<ellipse class="ground" cx="88" cy="174" rx="49" ry="7" fill="#75584a" opacity=".13"/>
+<g class="figure" stroke="#8f634a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="feet"><ellipse cx="60" cy="161" rx="20" ry="12" fill="#bf8966"/><ellipse cx="116" cy="161" rx="20" ry="12" fill="#bf8966"/></g>
+  <ellipse cx="88" cy="134" rx="40" ry="36" fill="#d7a47b"/>
+  <ellipse cx="88" cy="143" rx="24" ry="22" fill="#edc5a5" stroke="none"/>
+  <g class="arm arm-left"><path d="M49 119 Q34 125 32 142 Q32 154 44 153 Q55 151 62 137" fill="#bf8966"/></g>
+  <g class="arm arm-right"><path d="M127 119 Q142 125 144 142 Q144 154 132 153 Q121 151 114 137" fill="#bf8966"/></g>
+  <g class="head">
+    <g class="ear ear-left"><circle cx="40" cy="42" r="20" fill="#b97f5c"/><circle cx="40" cy="42" r="10" fill="#e8b29a" stroke="none"/></g>
+    <g class="ear ear-right"><circle cx="136" cy="42" r="20" fill="#b97f5c"/><circle cx="136" cy="42" r="10" fill="#e8b29a" stroke="none"/></g>
+    <path d="M88 31 C51 30 29 51 29 84 C29 115 53 128 88 128 C123 128 147 115 147 84 C147 51 125 30 88 31Z" fill="#d7a47b"/>
+    
+    <g class="brows" fill="none" stroke="#8f634a" stroke-width="2.7">
+      <g class="brow-normal"><path d="M50 58 Q61 52 71 58"/><path d="M105 58 Q115 52 126 58"/></g>
+      <g class="brow-worried"><path d="M49 62 Q61 62 71 54"/><path d="M105 54 Q115 62 127 62"/></g>
+      <g class="brow-raised"><path d="M49 53 Q61 46 72 52"/><path d="M104 52 Q115 46 127 53"/></g>
+    </g>
+    <g class="eye-open" stroke="none">
+      <g class="eye eye-left"><ellipse cx="61" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="63" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="61" cy="77" r="2.2" fill="white"/><circle cx="65" cy="83" r="1" fill="#f5dcd0"/></g></g>
+      <g class="eye eye-right"><ellipse cx="115" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="113" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="111" cy="77" r="2.2" fill="white"/><circle cx="115" cy="83" r="1" fill="#f5dcd0"/></g></g>
+    </g>
+    <g class="eye-closed" fill="none" stroke="#624538" stroke-width="3.4"><path d="M51 82 Q61 71 71 82"/><path d="M105 82 Q115 71 125 82"/></g>
+    <g class="blush" fill="#ef9c9b" stroke="none"><ellipse cx="45" cy="101" rx="9" ry="5.5" opacity=".72"/><ellipse cx="131" cy="101" rx="9" ry="5.5" opacity=".72"/></g>
+    <ellipse cx="88" cy="103" rx="22" ry="19" fill="#f3d8bc" stroke="none"/>
+    <path d="M82 94 Q88 90 94 94 Q94 99 88 101 Q82 99 82 94Z" fill="#59423a" stroke="none"/>
+    <g class="mouths" stroke="#59423a" stroke-width="2.5" fill="none">
+      <path class="mouth mouth-neutral" d="M88 100 V105 M88 105 Q83 110 78 106 M88 105 Q93 110 98 106"/>
+      <path class="mouth mouth-sad" d="M79 113 Q88 103 97 113"/>
+      <ellipse class="mouth mouth-surprised" cx="88" cy="110" rx="7" ry="8" fill="#9d5f5a"/>
+      <path class="mouth mouth-happy" d="M77 104 Q88 109 99 104 Q98 118 88 119 Q78 118 77 104Z" fill="#a45555"/>
+      <path class="mouth mouth-calm" d="M79 106 Q88 114 97 106"/>
+    </g>
+    <g class="tears" fill="#8cc7e8" stroke="none">
+      <g class="tear-origin" transform="translate(51 87)"><path class="tear" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+      <g class="tear-origin" transform="translate(125 87)"><path class="tear second" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+    </g>
+  </g>
+</g>
+</svg>
+</div><div class="character panda" id="rightCharacter" data-emotion="neutral">
+<span class="bubble" id="rightCharacterBubble" aria-hidden="true"></span>
+<svg class="character-svg" viewBox="0 0 176 188" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<ellipse class="ground" cx="88" cy="174" rx="49" ry="7" fill="#75584a" opacity=".13"/>
+<g class="figure" stroke="#514942" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="feet"><ellipse cx="60" cy="161" rx="20" ry="12" fill="#554a43"/><ellipse cx="116" cy="161" rx="20" ry="12" fill="#554a43"/></g>
+  <ellipse cx="88" cy="134" rx="40" ry="36" fill="#fffaf4"/>
+  <ellipse cx="88" cy="143" rx="24" ry="22" fill="#f1e8de" stroke="none"/>
+  <g class="arm arm-left"><path d="M49 119 Q34 125 32 142 Q32 154 44 153 Q55 151 62 137" fill="#554a43"/></g>
+  <g class="arm arm-right"><path d="M127 119 Q142 125 144 142 Q144 154 132 153 Q121 151 114 137" fill="#554a43"/></g>
+  <g class="head">
+    <g class="ear ear-left"><circle cx="40" cy="42" r="20" fill="#4b443f"/><circle cx="40" cy="42" r="10" fill="#b79e92" stroke="none"/></g>
+    <g class="ear ear-right"><circle cx="136" cy="42" r="20" fill="#4b443f"/><circle cx="136" cy="42" r="10" fill="#b79e92" stroke="none"/></g>
+    <path d="M88 31 C51 30 29 51 29 84 C29 115 53 128 88 128 C123 128 147 115 147 84 C147 51 125 30 88 31Z" fill="#fffaf4"/>
+    <g fill="#514944" stroke="none"><ellipse cx="61" cy="80" rx="17" ry="21" transform="rotate(27 61 80)"/><ellipse cx="115" cy="80" rx="17" ry="21" transform="rotate(-27 115 80)"/></g>
+    <g class="brows" fill="none" stroke="#514942" stroke-width="2.7">
+      <g class="brow-normal"><path d="M50 58 Q61 52 71 58"/><path d="M105 58 Q115 52 126 58"/></g>
+      <g class="brow-worried"><path d="M49 62 Q61 62 71 54"/><path d="M105 54 Q115 62 127 62"/></g>
+      <g class="brow-raised"><path d="M49 53 Q61 46 72 52"/><path d="M104 52 Q115 46 127 53"/></g>
+    </g>
+    <g class="eye-open" stroke="none">
+      <g class="eye eye-left"><ellipse cx="61" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="63" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="61" cy="77" r="2.2" fill="white"/><circle cx="65" cy="83" r="1" fill="#f5dcd0"/></g></g>
+      <g class="eye eye-right"><ellipse cx="115" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="113" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="111" cy="77" r="2.2" fill="white"/><circle cx="115" cy="83" r="1" fill="#f5dcd0"/></g></g>
+    </g>
+    <g class="eye-closed" fill="none" stroke="#fffaf4" stroke-width="3.4"><path d="M51 82 Q61 71 71 82"/><path d="M105 82 Q115 71 125 82"/></g>
+    <g class="blush" fill="#ef9c9b" stroke="none"><ellipse cx="45" cy="101" rx="9" ry="5.5" opacity=".72"/><ellipse cx="131" cy="101" rx="9" ry="5.5" opacity=".72"/></g>
+    <ellipse cx="88" cy="103" rx="22" ry="19" fill="#fffaf4" stroke="none"/>
+    <path d="M82 94 Q88 90 94 94 Q94 99 88 101 Q82 99 82 94Z" fill="#59423a" stroke="none"/>
+    <g class="mouths" stroke="#59423a" stroke-width="2.5" fill="none">
+      <path class="mouth mouth-neutral" d="M88 100 V105 M88 105 Q83 110 78 106 M88 105 Q93 110 98 106"/>
+      <path class="mouth mouth-sad" d="M79 113 Q88 103 97 113"/>
+      <ellipse class="mouth mouth-surprised" cx="88" cy="110" rx="7" ry="8" fill="#9d5f5a"/>
+      <path class="mouth mouth-happy" d="M77 104 Q88 109 99 104 Q98 118 88 119 Q78 118 77 104Z" fill="#a45555"/>
+      <path class="mouth mouth-calm" d="M79 106 Q88 114 97 106"/>
+    </g>
+    <g class="tears" fill="#8cc7e8" stroke="none">
+      <g class="tear-origin" transform="translate(51 87)"><path class="tear" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+      <g class="tear-origin" transform="translate(125 87)"><path class="tear second" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+    </g>
+  </g>
+</g>
+</svg>
+</div></div>
   <h1 class="question" id="question">Do You Love Me?</h1>
   <p class="subtitle" id="subtitle" aria-live="polite" aria-atomic="true">Be Honest, I Can Take It</p>
   <div class="buttons" id="buttonsArea">
@@ -38,9 +115,91 @@
 
 <section class="celebration" id="celebration" role="dialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultSubtitle" hidden>
   <div class="celeb-content">
-    <div class="celeb-chars">
-      <img src="image.png" id="resultImg" class="main-img" alt="Bear and panda">
-    </div>
+    <div class="celeb-chars character-pair" aria-hidden="true"><div class="character bear" id="resultLeft" data-emotion="neutral">
+
+<svg class="character-svg" viewBox="0 0 176 188" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<ellipse class="ground" cx="88" cy="174" rx="49" ry="7" fill="#75584a" opacity=".13"/>
+<g class="figure" stroke="#8f634a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="feet"><ellipse cx="60" cy="161" rx="20" ry="12" fill="#bf8966"/><ellipse cx="116" cy="161" rx="20" ry="12" fill="#bf8966"/></g>
+  <ellipse cx="88" cy="134" rx="40" ry="36" fill="#d7a47b"/>
+  <ellipse cx="88" cy="143" rx="24" ry="22" fill="#edc5a5" stroke="none"/>
+  <g class="arm arm-left"><path d="M49 119 Q34 125 32 142 Q32 154 44 153 Q55 151 62 137" fill="#bf8966"/></g>
+  <g class="arm arm-right"><path d="M127 119 Q142 125 144 142 Q144 154 132 153 Q121 151 114 137" fill="#bf8966"/></g>
+  <g class="head">
+    <g class="ear ear-left"><circle cx="40" cy="42" r="20" fill="#b97f5c"/><circle cx="40" cy="42" r="10" fill="#e8b29a" stroke="none"/></g>
+    <g class="ear ear-right"><circle cx="136" cy="42" r="20" fill="#b97f5c"/><circle cx="136" cy="42" r="10" fill="#e8b29a" stroke="none"/></g>
+    <path d="M88 31 C51 30 29 51 29 84 C29 115 53 128 88 128 C123 128 147 115 147 84 C147 51 125 30 88 31Z" fill="#d7a47b"/>
+    
+    <g class="brows" fill="none" stroke="#8f634a" stroke-width="2.7">
+      <g class="brow-normal"><path d="M50 58 Q61 52 71 58"/><path d="M105 58 Q115 52 126 58"/></g>
+      <g class="brow-worried"><path d="M49 62 Q61 62 71 54"/><path d="M105 54 Q115 62 127 62"/></g>
+      <g class="brow-raised"><path d="M49 53 Q61 46 72 52"/><path d="M104 52 Q115 46 127 53"/></g>
+    </g>
+    <g class="eye-open" stroke="none">
+      <g class="eye eye-left"><ellipse cx="61" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="63" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="61" cy="77" r="2.2" fill="white"/><circle cx="65" cy="83" r="1" fill="#f5dcd0"/></g></g>
+      <g class="eye eye-right"><ellipse cx="115" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="113" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="111" cy="77" r="2.2" fill="white"/><circle cx="115" cy="83" r="1" fill="#f5dcd0"/></g></g>
+    </g>
+    <g class="eye-closed" fill="none" stroke="#624538" stroke-width="3.4"><path d="M51 82 Q61 71 71 82"/><path d="M105 82 Q115 71 125 82"/></g>
+    <g class="blush" fill="#ef9c9b" stroke="none"><ellipse cx="45" cy="101" rx="9" ry="5.5" opacity=".72"/><ellipse cx="131" cy="101" rx="9" ry="5.5" opacity=".72"/></g>
+    <ellipse cx="88" cy="103" rx="22" ry="19" fill="#f3d8bc" stroke="none"/>
+    <path d="M82 94 Q88 90 94 94 Q94 99 88 101 Q82 99 82 94Z" fill="#59423a" stroke="none"/>
+    <g class="mouths" stroke="#59423a" stroke-width="2.5" fill="none">
+      <path class="mouth mouth-neutral" d="M88 100 V105 M88 105 Q83 110 78 106 M88 105 Q93 110 98 106"/>
+      <path class="mouth mouth-sad" d="M79 113 Q88 103 97 113"/>
+      <ellipse class="mouth mouth-surprised" cx="88" cy="110" rx="7" ry="8" fill="#9d5f5a"/>
+      <path class="mouth mouth-happy" d="M77 104 Q88 109 99 104 Q98 118 88 119 Q78 118 77 104Z" fill="#a45555"/>
+      <path class="mouth mouth-calm" d="M79 106 Q88 114 97 106"/>
+    </g>
+    <g class="tears" fill="#8cc7e8" stroke="none">
+      <g class="tear-origin" transform="translate(51 87)"><path class="tear" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+      <g class="tear-origin" transform="translate(125 87)"><path class="tear second" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+    </g>
+  </g>
+</g>
+</svg>
+</div><div class="character panda" id="resultRight" data-emotion="neutral">
+
+<svg class="character-svg" viewBox="0 0 176 188" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<ellipse class="ground" cx="88" cy="174" rx="49" ry="7" fill="#75584a" opacity=".13"/>
+<g class="figure" stroke="#514942" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="feet"><ellipse cx="60" cy="161" rx="20" ry="12" fill="#554a43"/><ellipse cx="116" cy="161" rx="20" ry="12" fill="#554a43"/></g>
+  <ellipse cx="88" cy="134" rx="40" ry="36" fill="#fffaf4"/>
+  <ellipse cx="88" cy="143" rx="24" ry="22" fill="#f1e8de" stroke="none"/>
+  <g class="arm arm-left"><path d="M49 119 Q34 125 32 142 Q32 154 44 153 Q55 151 62 137" fill="#554a43"/></g>
+  <g class="arm arm-right"><path d="M127 119 Q142 125 144 142 Q144 154 132 153 Q121 151 114 137" fill="#554a43"/></g>
+  <g class="head">
+    <g class="ear ear-left"><circle cx="40" cy="42" r="20" fill="#4b443f"/><circle cx="40" cy="42" r="10" fill="#b79e92" stroke="none"/></g>
+    <g class="ear ear-right"><circle cx="136" cy="42" r="20" fill="#4b443f"/><circle cx="136" cy="42" r="10" fill="#b79e92" stroke="none"/></g>
+    <path d="M88 31 C51 30 29 51 29 84 C29 115 53 128 88 128 C123 128 147 115 147 84 C147 51 125 30 88 31Z" fill="#fffaf4"/>
+    <g fill="#514944" stroke="none"><ellipse cx="61" cy="80" rx="17" ry="21" transform="rotate(27 61 80)"/><ellipse cx="115" cy="80" rx="17" ry="21" transform="rotate(-27 115 80)"/></g>
+    <g class="brows" fill="none" stroke="#514942" stroke-width="2.7">
+      <g class="brow-normal"><path d="M50 58 Q61 52 71 58"/><path d="M105 58 Q115 52 126 58"/></g>
+      <g class="brow-worried"><path d="M49 62 Q61 62 71 54"/><path d="M105 54 Q115 62 127 62"/></g>
+      <g class="brow-raised"><path d="M49 53 Q61 46 72 52"/><path d="M104 52 Q115 46 127 53"/></g>
+    </g>
+    <g class="eye-open" stroke="none">
+      <g class="eye eye-left"><ellipse cx="61" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="63" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="61" cy="77" r="2.2" fill="white"/><circle cx="65" cy="83" r="1" fill="#f5dcd0"/></g></g>
+      <g class="eye eye-right"><ellipse cx="115" cy="79" rx="10" ry="12" fill="#fffdf9"/><g class="pupil"><ellipse cx="113" cy="80" rx="6.6" ry="8.3" fill="#392f2d"/><circle cx="111" cy="77" r="2.2" fill="white"/><circle cx="115" cy="83" r="1" fill="#f5dcd0"/></g></g>
+    </g>
+    <g class="eye-closed" fill="none" stroke="#fffaf4" stroke-width="3.4"><path d="M51 82 Q61 71 71 82"/><path d="M105 82 Q115 71 125 82"/></g>
+    <g class="blush" fill="#ef9c9b" stroke="none"><ellipse cx="45" cy="101" rx="9" ry="5.5" opacity=".72"/><ellipse cx="131" cy="101" rx="9" ry="5.5" opacity=".72"/></g>
+    <ellipse cx="88" cy="103" rx="22" ry="19" fill="#fffaf4" stroke="none"/>
+    <path d="M82 94 Q88 90 94 94 Q94 99 88 101 Q82 99 82 94Z" fill="#59423a" stroke="none"/>
+    <g class="mouths" stroke="#59423a" stroke-width="2.5" fill="none">
+      <path class="mouth mouth-neutral" d="M88 100 V105 M88 105 Q83 110 78 106 M88 105 Q93 110 98 106"/>
+      <path class="mouth mouth-sad" d="M79 113 Q88 103 97 113"/>
+      <ellipse class="mouth mouth-surprised" cx="88" cy="110" rx="7" ry="8" fill="#9d5f5a"/>
+      <path class="mouth mouth-happy" d="M77 104 Q88 109 99 104 Q98 118 88 119 Q78 118 77 104Z" fill="#a45555"/>
+      <path class="mouth mouth-calm" d="M79 106 Q88 114 97 106"/>
+    </g>
+    <g class="tears" fill="#8cc7e8" stroke="none">
+      <g class="tear-origin" transform="translate(51 87)"><path class="tear" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+      <g class="tear-origin" transform="translate(125 87)"><path class="tear second" d="M0 0 Q8 10 5 16 Q0 21 -5 16 Q-8 10 0 0Z"/></g>
+    </g>
+  </g>
+</g>
+</svg>
+</div></div>
     <h2 class="celeb-msg" id="resultTitle"></h2>
     <p class="celeb-sub" id="resultSubtitle"></p>
     <button class="btn-replay" id="replay" type="button">Play again</button>

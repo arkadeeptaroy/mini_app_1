@@ -19,3 +19,14 @@ test('tiny viewports do not produce negative or NaN coordinates',()=>{
 test('button growth is bounded; evasion ends',()=>{
  for(let n=0;n<=100;n++){const s=U.buttonSizes(n);assert.ok(s.yes<=2.45&&s.no>=.82);assert.equal(s.dodge,n>=5&&n<10);}
 });
+
+test('character states are independent, deterministic and bounded',()=>{
+ assert.deepEqual(U.characterEmotions(0),['neutral','neutral']);
+ assert.deepEqual(U.characterEmotions(1),['surprised','pleading']);
+ assert.deepEqual(U.characterEmotions(2),['pleading','surprised']);
+ assert.deepEqual(U.characterEmotions(3),['sad','pleading']);
+ assert.deepEqual(U.characterEmotions(9),['sad','sad']);
+ assert.deepEqual(U.characterEmotions(100),['sad','sad']);
+ const states=new Set(['neutral','surprised','pleading','sad']);
+ for(let i=0;i<100;i++)assert.ok(U.characterEmotions(i).every(x=>states.has(x)));
+});

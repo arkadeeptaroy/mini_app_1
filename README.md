@@ -1,29 +1,38 @@
-# Do You Love Me?
+# mini_app_1
 
-A playful vanilla-JavaScript micro-interaction featuring Bubu and Dudu, changing button sizes, animated reactions, a bounded evasive button and a celebration.
+A dependency-free front-end experiment in state-driven SVG animation, event-based UI interaction and real-time canvas rendering.
 
-[Play the demo](https://arkadeeptaroy.github.io/mini_app_1/)
+## Technical overview
 
-## Features
+| Layer | Implementation |
+| --- | --- |
+| Rendering | Inline SVG with independent character rigs, grouped limbs, facial components and scalable view boxes. |
+| State model | JavaScript-driven emotion transitions using data attributes, with separate state for each rig. |
+| Animation | CSS keyframes for idle motion, blinks, facial expressions, tear cycles, head tilt, limb motion and state transitions. |
+| Pointer input | Pointer Events and requestAnimationFrame scheduling for bounded gaze tracking and dynamic positioning. |
+| Canvas | A single device-pixel-ratio-aware rendering loop for transient particle effects. |
+| Responsiveness | Fluid dimensions, safe-area insets, visual viewport bounds and landscape adaptations. |
+| Accessibility | Semantic controls, keyboard focus management, live regions and reduced-motion media queries. |
+| Performance | No runtime framework, build pipeline or external JavaScript libraries; bounded animations and explicit timer cleanup. |
 
-- Responsive layout for narrow screens, landscape orientation and desktop browsers.
-- Mouse-only playful evasion; touch and keyboard controls remain usable.
-- An always-available **No, really** action and a replay button on either result.
-- Single canvas animation for confetti, with reduced-motion and background-tab support.
-- No framework, backend, tracking or build step.
+## Architecture
 
-## Run locally
+- `index.html` — semantic document structure and inline vector rigs.
+- `styles.css` — layout, rig animations, facial-state selectors and responsive rules.
+- `app.js` — DOM events, state transitions, animation lifecycle and canvas rendering.
+- `interaction-utils.js` — pure functions for geometry, sizing and expression selection.
+- `tests/interaction.test.cjs` — unit checks for geometry, interaction bounds and deterministic state selection.
+
+## Local development
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000. For the interaction-utility tests (Node.js 18+):
+## Tests
 
 ```sh
 node --test tests/interaction.test.cjs
 ```
-
-`index.html` defines the page, `styles.css` preserves the visual theme, `app.js` handles interaction and animation, and `interaction-utils.js` contains testable positioning and size calculations. The original artwork is retained in `image.png`.
 
 All rights reserved; see [LICENSE](LICENSE).

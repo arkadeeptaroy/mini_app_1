@@ -19,5 +19,15 @@
     const n=Math.max(0,Math.floor(clicks));
     return {yes:Math.min(2.45,1.1+0.16*n),no:Math.max(.82,.95-.025*n),dodge:n>=5&&n<10};
   }
-  return {clamp,bounds,randomPosition,clampPosition,buttonSizes};
+  function characterEmotions(clicks){
+ const n=Math.max(0,Math.floor(clicks));
+ if(n===0)return ["neutral","neutral"];
+ if(n===1)return ["surprised","pleading"];
+ if(n===2)return ["pleading","surprised"];
+ if(n===3)return ["sad","pleading"];
+ if(n===4)return ["pleading","sad"];
+ if(n>=7)return ["sad","sad"];
+ return n%2?["sad","pleading"]:["pleading","sad"];
+}
+  return {clamp,bounds,randomPosition,clampPosition,buttonSizes,characterEmotions};
 })();if(typeof module==='object'&&module.exports)module.exports=utils;else root.LoveLoopUtils=utils;})(globalThis);

@@ -2,19 +2,26 @@
 "use strict";
 const U=globalThis.LoveLoopUtils;
 const $=id=>document.getElementById(id);
-const card=$("mainCard"),area=$("buttonsArea"),yes=$("btnYes"),no=$("btnNo"),decline=$("decline"),question=$("question"),subtitle=$("subtitle"),img=$("mainImg"),bb=$("bubuBubble"),dd=$("duduBubble"),dialog=$("celebration"),resultImg=$("resultImg"),resultTitle=$("resultTitle"),resultSubtitle=$("resultSubtitle"),replay=$("replay"),canvas=$("confetti");
+const card=$("mainCard"),area=$("buttonsArea"),yes=$("btnYes"),no=$("btnNo"),decline=$("decline"),question=$("question"),subtitle=$("subtitle"),left=$("leftCharacter"),right=$("rightCharacter"),leftBubble=$("leftCharacterBubble"),rightBubble=$("rightCharacterBubble"),dialog=$("celebration"),resultLeft=$("resultLeft"),resultRight=$("resultRight"),resultTitle=$("resultTitle"),resultSubtitle=$("resultSubtitle"),replay=$("replay"),canvas=$("confetti");
 const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
 const fine=window.matchMedia("(hover: hover) and (pointer: fine)");
 let clicks=0,finished=false,chaos=false,lastJump=-Infinity,frame=0,confettiFrame=0;
-const timers=new Set(),bubbleTimers=new Map(),effects=new Set();let animTimer=0;
+const timers=new Set(),bubbleTimers=new Map(),reactionTimers=new Map(),effects=new Set();let lookFrame=0;
 const messages=["Are You Sure?","Really Though?","Pretty Please?","Think Again…","Another Chance?","Come On…","One More Time?","Last Chance!"];
-const reactions=["Nooo…","Not Again!","Oh No…","I'm Watching","Bubu Nooo","Please!"];
+const reactions=["Nooo…","Not Again!","Oh No…","I'm Watching","Oh Dear…","Please!"];
 const questions=["Do You Love Me?","Still No? Really?","Are You Absolutely Sure?","Like, 100% Sure?","One More Chance?","Last Chance To Reconsider."];
 function later(fn,delay){const id=setTimeout(()=>{timers.delete(id);fn();},delay);timers.add(id);return id;}
 function cancel(id){if(id){clearTimeout(id);timers.delete(id);}}
-function cleanFeedback(){timers.forEach(clearTimeout);timers.clear();bubbleTimers.clear();animTimer=0;effects.forEach(node=>node.remove());effects.clear();[bb,dd].forEach(b=>{b.classList.remove("show");b.textContent="";});img.classList.remove("sad","cry");}
+function cleanFeedback(){timers.forEach(clearTimeout);timers.clear();bubbleTimers.clear();reactionTimers.clear();effects.forEach(node=>node.remove());effects.clear();[leftBubble,rightBubble].forEach(b=>{b.classList.remove("show");b.textContent="";});[left,right].forEach(c=>c.classList.remove("reacting"));resetGaze();}
+function emotion(character,state){character.dataset.emotion=state;}
+function pair(a,b){emotion(left,a);emotion(right,b);}
+function resultPair(a,b){emotion(resultLeft,a);emotion(resultRight,b);}
+function resetGaze(){if(lookFrame)cancelAnimationFrame(lookFrame);lookFrame=0;[left,right].forEach(c=>{c.style.removeProperty("--look-x");c.style.removeProperty("--look-y");});}
+function react(character){cancel(reactionTimers.get(character));character.classList.remove("reacting");if(motion.matches)return;void character.offsetWidth;character.classList.add("reacting");reactionTimers.set(character,later(()=>{character.classList.remove("reacting");reactionTimers.delete(character);},440));}
+function lookAt(e){if(finished||motion.matches||e.pointerType!=="mouse"||lookFrame)return;const x=e.clientX,y=e.clientY;lookFrame=requestAnimationFrame(()=>{lookFrame=0;if(finished||motion.matches)return;[left,right].forEach(c=>{const r=c.getBoundingClientRect(),dx=U.clamp((x-r.left-r.width/2)/45,-2.5,2.5),dy=U.clamp((y-r.top-r.height*.43)/45,-2,2);c.style.setProperty("--look-x",dx+"px");c.style.setProperty("--look-y",dy+"px");});});}
+
 function bubble(el,text){cancel(bubbleTimers.get(el));el.textContent=text;el.classList.add("show");bubbleTimers.set(el,later(()=>{el.classList.remove("show");bubbleTimers.delete(el);},1900));}
-function animateSad(){cancel(animTimer);img.classList.remove("sad","cry");if(motion.matches)return;void img.offsetWidth;img.classList.add("sad");animTimer=later(()=>{img.classList.remove("sad");animTimer=0;},520);}
+
 function viewport(){const v=window.visualViewport;return v?{x:v.offsetLeft,y:v.offsetTop,w:v.width,h:v.height}:{x:0,y:0,w:document.documentElement.clientWidth,h:document.documentElement.clientHeight};}
 function setPos(p){no.style.left=p.x+"px";no.style.top=p.y+"px";}
 function stopDodge(){chaos=false;no.classList.remove("chaos");no.style.removeProperty("left");no.style.removeProperty("top");if(no.parentNode!==area)area.append(no);}
@@ -26,8 +33,9 @@ function clickNo(){
   clicks++;
   const rect=no.getBoundingClientRect(),message=messages[(clicks-1)%messages.length];
   floatMessage(message,rect.left+rect.width/2,rect.top);
-  animateSad();
-  bubble(clicks%2?bb:dd,clicks%2?message:reactions[(clicks-1)%reactions.length]);
+  const [a,b]=U.characterEmotions(clicks);
+  pair(a,b);react(clicks%2?left:right);
+  bubble(clicks%2?leftBubble:rightBubble,clicks%2?message:reactions[(clicks-1)%reactions.length]);
   question.textContent=questions[Math.min(clicks,questions.length-1)];
   subtitle.textContent=clicks>=10?"Your choice is yours.":clicks>=6?"The No Button Is Still Here!":clicks>=4?"The Yes Button Keeps Growing…":"Be Honest, I Can Take It";
   const sizes=U.buttonSizes(clicks);
@@ -63,14 +71,14 @@ function finish(accepted){
   yes.disabled=true;no.disabled=true;decline.disabled=true;card.inert=true;
   resultTitle.textContent=accepted?"I Knew It.":"That's Okay.";
   resultSubtitle.textContent=accepted?"Some Things Were Always Going To Be This Way.":"Thank You For Being Honest.";
-  resultImg.classList.toggle("celebrate",accepted&&!motion.matches);
+  resultPair(accepted?"happy":"calm",accepted?"happy":"calm");
   dialog.hidden=false;dialog.classList.add("active");replay.focus({preventScroll:true});
   if(accepted)celebrate();
 }
 function reset(){
   stopConfetti();cleanFeedback();if(frame)cancelAnimationFrame(frame);frame=0;stopDodge();
   clicks=0;finished=false;lastJump=-Infinity;
-  dialog.classList.remove("active");dialog.hidden=true;resultImg.classList.remove("celebrate");
+  dialog.classList.remove("active");dialog.hidden=true;pair("neutral","neutral");resultPair("neutral","neutral");
   question.textContent="Do You Love Me?";subtitle.textContent="Be Honest, I Can Take It";
   yes.style.removeProperty("--yes-size");no.style.removeProperty("--no-size");
   card.inert=false;yes.disabled=false;no.disabled=false;decline.disabled=false;yes.focus({preventScroll:true});
@@ -78,11 +86,13 @@ function reset(){
 yes.addEventListener("click",()=>finish(true));no.addEventListener("click",clickNo);decline.addEventListener("click",()=>finish(false));replay.addEventListener("click",reset);
 no.addEventListener("focus",()=>{if(chaos)stopDodge();});
 document.addEventListener("pointermove",pointerMove,{passive:true});
+document.addEventListener("pointermove",lookAt,{passive:true});
+document.documentElement.addEventListener("pointerleave",resetGaze,{passive:true});
 document.addEventListener("keydown",e=>{if(finished&&e.key==="Escape"){e.preventDefault();reset();}else if(finished&&e.key==="Tab"){e.preventDefault();replay.focus();}});
 window.addEventListener("resize",viewportChanged,{passive:true});
 window.visualViewport?.addEventListener("resize",viewportChanged,{passive:true});
 window.visualViewport?.addEventListener("scroll",viewportChanged,{passive:true});
-function preferencesChanged(){if(motion.matches||!fine.matches)stopDodge();if(motion.matches){stopConfetti();cleanFeedback();resultImg.classList.remove("celebrate");}}
+function preferencesChanged(){if(motion.matches||!fine.matches)stopDodge();if(motion.matches){stopConfetti();cleanFeedback();}}
 motion.addEventListener("change",preferencesChanged);fine.addEventListener("change",preferencesChanged);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stopConfetti();});
 })();

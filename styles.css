@@ -58,30 +58,19 @@ body::before {
   height: 140px; 
 }
 
-.character-wrap { 
-  position: relative; 
-  display: flex; 
-  flex-direction: column; 
-  align-items: center; 
-  transform-origin: bottom center;
-}
 
-.main-img {
-  width: 200px; 
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(100,80,60,0.15));
-}
 
-@keyframes idle-bounce { 0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)} }
-@keyframes sad-shake { 0%,100%{transform:rotate(0)translateY(0)}20%{transform:rotate(-4deg)translateY(-2px)}40%{transform:rotate(4deg)translateY(-2px)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)} }
-@keyframes cry-wobble { 0%,100%{transform:translateY(0)scale(1)}30%{transform:translateY(-8px)scale(1.03)}60%{transform:translateY(2px)scale(0.98)} }
-@keyframes celeb-jump { 0%,100%{transform:translateY(0)scale(1)rotate(0)}30%{transform:translateY(-15px)scale(1.08)rotate(-3deg)}60%{transform:translateY(-8px)scale(1.05)rotate(3deg)} }
 
-.main-img { animation: idle-bounce 2.5s ease-in-out infinite; }
-.main-img.sad { animation: sad-shake 0.5s ease !important; }
-.main-img.cry { animation: cry-wobble 0.6s ease forwards !important; }
-.main-img.celebrate { animation: celeb-jump 0.8s ease infinite !important; }
+
+
+
+
+
+
+
+
+
+
 
 .bubble {
   position: absolute;
@@ -111,10 +100,6 @@ body::before {
   border-top: 6px solid rgba(255, 255, 255, 0.9);
 }
 .bubble.show { opacity: 1; }
-
-/* Position bubbles over their respective heads */
-#bubuBubble { left: 15%; transform: translateX(-50%); }
-#duduBubble { left: 85%; transform: translateX(-50%); }
 
 .question {
   font-size: clamp(1.6rem, 4.5vw, 2.2rem);
@@ -251,10 +236,10 @@ body {
 }
 .card { margin: auto; width: min(500px, 100%); max-width: 100%; padding: 2.5rem clamp(1rem, 5vw, 2.5rem) 1.9rem; transition: none; }
 .characters { height: clamp(105px, 24vh, 155px); margin-bottom: 1.4rem; }
-.main-img { width: min(200px, 58vw); max-height: 28vh; max-height: 28svh; object-fit: contain; }
-.character-wrap { width: min(200px, 60vw); }
+
+
 .bubble { white-space: normal; overflow-wrap: anywhere; max-width: min(145px, 42vw); width: max-content; font-size: .75rem; }
-#bubuBubble { left: 15%; } #duduBubble { left: 85%; }
+
 .buttons { gap: .8rem; min-width: 0; }
 .btn-yes,.btn-no,.btn-decline,.btn-replay { min-height: 44px; touch-action: manipulation; }
 .btn-yes { max-width: 100%; min-width: 0; padding: .62em min(1.5em, 7vw); font-size: min(var(--yes-size, 1.1rem), 8.5vw); overflow-wrap: anywhere; }
@@ -276,7 +261,7 @@ body {
 @media (max-height: 540px) {
   .card { padding-block: 1.7rem 1rem; }
   .characters { height: clamp(75px, 23vh, 115px); margin-bottom: .8rem; }
-  .main-img { max-height: 24vh; }
+  
   .question { font-size: clamp(1.3rem, 4.5vw, 1.8rem); }
   .subtitle { margin-bottom: 1rem; }
   .btn-decline { margin-top: 6px; }
@@ -286,4 +271,81 @@ body {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .float-msg { opacity: 1; }
   .celebration.active .celeb-chars,.celebration.active .celeb-msg { transform: none; }
+}
+
+/* Independent SVG rigs. The figure and head use separate transform layers. */
+.characters.character-pair,.celeb-chars.character-pair {
+  display:flex; align-items:flex-end; justify-content:center; gap:clamp(0px,1.5vw,12px);
+}
+.characters.character-pair { height:clamp(120px,29svh,188px); margin-bottom:1.1rem; }
+.character {
+  width:min(43%,154px); min-width:0; position:relative; flex:0 1 154px;
+  --cycle:3.1s; --delay:0s; --look-x:0px; --look-y:0px;
+}
+.character.panda { --cycle:3.6s; --delay:-1.25s; }
+.character-svg { display:block; width:100%; height:auto; max-height:clamp(112px,29svh,188px); overflow:visible; }
+.character .figure { transform-box:fill-box; transform-origin:50% 100%; animation:rig-breathe var(--cycle) ease-in-out var(--delay) infinite; }
+.character .head { transform-box:fill-box; transform-origin:50% 84%; }
+.character .ear { transform-box:fill-box; transform-origin:50% 85%; }
+.character .arm { transform-box:fill-box; transform-origin:50% 10%; }
+.character .eye-open .eye { transform-box:fill-box; transform-origin:50% 50%; animation:rig-blink 5.7s var(--delay) infinite; }
+.character .pupil { transform:translate(var(--look-x),var(--look-y)); transition:transform .12s ease-out; }
+.character .blush { opacity:.64; transition:opacity .2s; }
+.character .brow-worried,.character .brow-raised,.character .eye-closed,.character .mouth,.character .tears { opacity:0; }
+.character .brow-normal,.character .mouth-neutral { opacity:1; }
+.character .mouth,.character .brows>g,.character .eye-closed { transition:opacity .16s ease; }
+.character[data-emotion="surprised"] .brow-normal,
+.character[data-emotion="sad"] .brow-normal,
+.character[data-emotion="pleading"] .brow-normal,
+.character[data-emotion="happy"] .brow-normal { opacity:0; }
+.character[data-emotion="surprised"] .brow-raised,
+.character[data-emotion="sad"] .brow-worried,
+.character[data-emotion="pleading"] .brow-worried,
+.character[data-emotion="happy"] .brow-raised { opacity:1; }
+.character:not([data-emotion="neutral"]) .mouth-neutral { opacity:0; }
+.character[data-emotion="surprised"] .mouth-surprised,
+.character[data-emotion="sad"] .mouth-sad,
+.character[data-emotion="pleading"] .mouth-sad,
+.character[data-emotion="happy"] .mouth-happy,
+.character[data-emotion="calm"] .mouth-calm { opacity:1; }
+.character[data-emotion="surprised"] .head { animation:rig-startle .42s ease-out both; }
+.character[data-emotion="surprised"] .eye-open .eye { animation:none; transform:scale(1.12); }
+.character[data-emotion="sad"] .head { transform:rotate(-5deg) translateY(3px); }
+.character.panda[data-emotion="sad"] .head { transform:rotate(5deg) translateY(3px); }
+.character[data-emotion="sad"] .eye-open .eye { animation:none; transform:scaleY(.84); }
+.character[data-emotion="sad"] .ear-left { transform:rotate(-12deg); }
+.character[data-emotion="sad"] .ear-right { transform:rotate(12deg); }
+.character[data-emotion="sad"] .tears { opacity:1; }
+.character[data-emotion="sad"] .tear { animation:rig-tear 1.5s ease-in infinite; }
+.character[data-emotion="sad"] .tear.second { animation-delay:.42s; }
+.character[data-emotion="pleading"] .eye-open .eye { animation:none; transform:scale(1.16); }
+.character[data-emotion="pleading"] .head { animation:rig-plead 1.7s ease-in-out infinite; }
+.character[data-emotion="pleading"] .blush,.character[data-emotion="happy"] .blush { opacity:1; }
+.character[data-emotion="happy"] .eye-open { opacity:0; }
+.character[data-emotion="happy"] .eye-closed { opacity:1; }
+.character[data-emotion="happy"] .figure { animation:rig-hop .85s ease-in-out var(--delay) infinite; }
+.character[data-emotion="happy"] .arm-left { animation:rig-wave-left .65s ease-in-out infinite alternate; }
+.character[data-emotion="happy"] .arm-right { animation:rig-wave-right .65s ease-in-out infinite alternate; }
+.character[data-emotion="calm"] .head { transform:rotate(3deg); }
+.character[data-emotion="calm"] .blush { opacity:.4; }
+.character.reacting .figure { animation:rig-react .42s ease-out both; }
+.character .bubble { top:-7px; left:50%; transform:translate(-50%,-100%); max-width:min(130px,40vw); z-index:2; }
+.celebration.active .celeb-chars.character-pair { transform:none; }
+@keyframes rig-breathe { 0%,100% { transform:scale(1,1); } 50% { transform:translateY(-2px) scale(1.014,.987); } }
+@keyframes rig-blink { 0%,42%,46%,72%,76%,100% { transform:scaleY(1); } 44%,74% { transform:scaleY(.06); } }
+@keyframes rig-startle { 0% { transform:translateY(2px) scale(1,.98); } 42% { transform:translateY(-5px) scale(1.04); } 100% { transform:translateY(0) scale(1); } }
+@keyframes rig-plead { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg) translateY(1px); } }
+@keyframes rig-tear { 0% { transform:translateY(0); opacity:0; } 18% { opacity:1; } 75% { opacity:.85; } 100% { transform:translateY(24px); opacity:0; } }
+@keyframes rig-hop { 0%,100% { transform:translateY(0) scale(1.03,.97); } 40% { transform:translateY(-11px) scale(.98,1.03); } 70% { transform:translateY(-5px); } }
+@keyframes rig-wave-left { from { transform:rotate(0); } to { transform:rotate(35deg); } }
+@keyframes rig-wave-right { from { transform:rotate(0); } to { transform:rotate(-35deg); } }
+@keyframes rig-react { 0%,100% { transform:rotate(0); } 25% { transform:rotate(-3deg); } 55% { transform:rotate(3deg); } 78% { transform:rotate(-1deg); } }
+@media(max-height:540px) {
+  .characters.character-pair { height:clamp(90px,24svh,125px); margin-bottom:.8rem; }
+  .character-svg { max-height:clamp(90px,24svh,125px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .character .figure,.character .head,.character .arm,.character .eye,.character .tear { animation:none!important; }
+  .character .pupil { transform:none!important; transition:none!important; }
+  .character[data-emotion="sad"] .tear { opacity:.9; }
 }
