@@ -29,15 +29,17 @@ jobs:
           test -s styles.css
           test -s app.js
           test -s interaction-utils.js
+          test -s avatar.js
           node --check app.js
           node --check interaction-utils.js
+          node --check avatar.js
           node --test tests/interaction.test.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Stage static site
         run: |
           mkdir -p _site
-          cp index.html styles.css app.js interaction-utils.js _site/
+          cp index.html styles.css app.js interaction-utils.js avatar.js _site/
           touch _site/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4

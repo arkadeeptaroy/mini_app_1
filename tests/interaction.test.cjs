@@ -20,13 +20,25 @@ test('button growth is bounded; evasion ends',()=>{
  for(let n=0;n<=100;n++){const s=U.buttonSizes(n);assert.ok(s.yes<=2.45&&s.no>=.82);assert.equal(s.dodge,n>=5&&n<10);}
 });
 
-test('character states are independent, deterministic and bounded',()=>{
- assert.deepEqual(U.characterEmotions(0),['neutral','neutral']);
- assert.deepEqual(U.characterEmotions(1),['surprised','pleading']);
- assert.deepEqual(U.characterEmotions(2),['pleading','surprised']);
- assert.deepEqual(U.characterEmotions(3),['sad','pleading']);
- assert.deepEqual(U.characterEmotions(9),['sad','sad']);
- assert.deepEqual(U.characterEmotions(100),['sad','sad']);
- const states=new Set(['neutral','surprised','pleading','sad']);
- for(let i=0;i<100;i++)assert.ok(U.characterEmotions(i).every(x=>states.has(x)));
+test('role selection shows the counterpart',()=>{
+ assert.equal(U.otherRole('him'),'her');
+ assert.equal(U.otherRole('her'),'him');
+ assert.equal(U.otherRole('invalid'),null);
+});
+test('every repeated interaction changes expression and dialogue',()=>{
+ const renderer=require('../avatar.js');
+ for(const role of ['him','her']){
+  let previous=U.reactionAt(0,role);
+  for(let i=1;i<=100;i++){
+   const next=U.reactionAt(i,role);
+   assert.notEqual(next.id,previous.id);
+   assert.notEqual(next.line,previous.line);
+   assert.ok(renderer.expressions.includes(next.id));
+   assert.ok(next.line.length>0);
+   previous=next;
+  }
+ }
+});
+test('each role has distinct dialogue',()=>{
+ for(let n=0;n<=11;n++)assert.notEqual(U.reactionAt(n,'him').line,U.reactionAt(n,'her').line);
 });

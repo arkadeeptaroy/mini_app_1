@@ -2,27 +2,28 @@
 
 **[Live demo](https://arkadeeptaroy.github.io/mini_app_1/)**
 
-A dependency-free front-end experiment in state-driven SVG animation, event-based UI interaction and real-time canvas rendering.
+A dependency-free front-end experiment in procedural character animation, event-based UI interaction and real-time canvas rendering.
 
 ## Technical overview
 
 | Layer | Implementation |
 | --- | --- |
-| Rendering | Inline SVG with independent character rigs, grouped limbs, facial components and scalable view boxes. |
-| State model | JavaScript-driven emotion transitions using data attributes, with separate state for each rig. |
-| Animation | CSS keyframes for idle motion, blinks, facial expressions, tear cycles, head tilt, limb motion and state transitions. |
-| Pointer input | Pointer Events and requestAnimationFrame scheduling for bounded gaze tracking and dynamic positioning. |
-| Canvas | A single device-pixel-ratio-aware rendering loop for transient particle effects. |
+| Rendering | Canvas 2D procedural character rigs with shaded anatomy, layered facial geometry, textures and independent accessories. |
+| State model | Explicit selection, interaction and terminal views; deterministic role mapping and expression-state progression. |
+| Animation | requestAnimationFrame-driven facial geometry, blinking, body motion, tear effects and articulated limbs; CSS transitions for interface elements. |
+| Pointer input | Pointer Events with bounded gaze tracking; keyboard and touch input use semantic controls. |
+| Canvas | Device-pixel-ratio-aware avatar and particle rendering; loops stop in hidden documents or reduced-motion mode. |
 | Responsiveness | Fluid dimensions, safe-area insets, visual viewport bounds and landscape adaptations. |
 | Accessibility | Semantic controls, keyboard focus management, live regions and reduced-motion media queries. |
 | Performance | No runtime framework, build pipeline or external JavaScript libraries; bounded animations and explicit timer cleanup. |
 
 ## Architecture
 
-- `index.html` — semantic document structure and inline vector rigs.
-- `styles.css` — layout, rig animations, facial-state selectors and responsive rules.
-- `app.js` — DOM events, state transitions, animation lifecycle and canvas rendering.
-- `interaction-utils.js` — pure functions for geometry, sizing and expression selection.
+- `index.html` — semantic view structure, controls and canvas surfaces.
+- `styles.css` — responsive layouts, control transitions and terminal typography.
+- `app.js` — DOM events, role routing, state transitions and rendering lifecycle.
+- `avatar.js` — procedural character geometry, shading, facial-state rendering and rig animation.
+- `interaction-utils.js` — pure functions for geometry, sizing, role mapping and expression selection.
 - `tests/interaction.test.cjs` — unit checks for geometry, interaction bounds and deterministic state selection.
 
 ## Getting started
@@ -93,6 +94,6 @@ Install [Node.js](https://nodejs.org/) 18 or later, open a terminal in the proje
 node --test tests/interaction.test.cjs
 ```
 
-The test suite checks viewport geometry, button sizing and deterministic expression-state selection. No npm dependencies are required.
+The test suite checks viewport geometry, button sizing, role mapping and expression-state progression. No npm dependencies are required.
 
 All rights reserved; see [LICENSE](LICENSE).
