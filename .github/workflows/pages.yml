@@ -1,0 +1,48 @@
+name: Deploy static site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate static assets
+        run: |
+          test -s index.html
+          test -s styles.css
+          test -s app.js
+          test -s interaction-utils.js
+          node --check app.js
+          node --check interaction-utils.js
+          node --test tests/interaction.test.cjs
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Stage static site
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js interaction-utils.js _site/
+          touch _site/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
