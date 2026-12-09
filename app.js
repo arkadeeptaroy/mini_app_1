@@ -20,17 +20,26 @@ function begin(selected){
  if(phase!=="choose")return;const target=U.otherRole(selected);if(!target)return;
  role=selected;other=target;clicks=0;emotion="neutral";reactionTime=0;start=performance.now();gaze={x:0,y:0};
  $("avatarStage").dataset.role=other;$("dialogue").textContent=U.reactionAt(0,other).line;
- yes.style.removeProperty("--yes-size");no.style.removeProperty("--no-size");
+ applyButtons(0);
  show("question");$("questionTitle").focus({preventScroll:true});refresh();
 }
+function applyButtons(count){
+ const s=U.buttonState(count);
+ question.classList.toggle("takeover",s.takeover);
+ yes.style.setProperty("--yes-width",s.yesWidth+"px");
+ yes.style.setProperty("--yes-size",s.yesFont+"rem");
+ no.style.setProperty("--no-scale",String(s.noScale));
+ no.style.setProperty("--no-opacity",String(s.noScale===0?0:Math.max(.35,s.noScale)));
+ no.hidden=!s.noVisible;
+ if(s.takeover&&phase==="question")yes.focus({preventScroll:true});
+}
 function reject(){
- if(phase!=="question")return;clicks++;
+ if(phase!=="question"||!U.buttonState(clicks).noVisible)return;
+ clicks++;
  const next=U.reactionAt(clicks,other);emotion=next.id;reactionTime=performance.now();
  $("dialogue").textContent=next.line;
- // Growth preserves the visible, keyboard-accessible alternative at every stage.
- yes.style.setProperty("--yes-size",Math.min(4.6,1.1+clicks*.34)+"rem");
- no.style.setProperty("--no-size",Math.max(.84,.95-clicks*.012)+"rem");
- if(motion.matches)render();
+ applyButtons(clicks);
+ render();
 }
 function stopConfetti(){if(confettiFrame)cancelAnimationFrame(confettiFrame);confettiFrame=0;canvas.hidden=true;}
 function confetti(){
@@ -45,19 +54,21 @@ function confetti(){
  confettiFrame=requestAnimationFrame(draw);
 }
 function fillWall(){wall.replaceChildren();const rect=result.getBoundingClientRect(),cols=Math.max(1,Math.floor(rect.width/112)),rows=Math.max(1,Math.ceil(rect.height/65));const frag=document.createDocumentFragment();for(let i=0;i<cols*rows;i++){const word=document.createElement("span");word.textContent="YES!";word.style.setProperty("--delay",Math.min(.8,(i%16)*.045)+"s");frag.append(word);}wall.append(frag);}
-function finish(accepted){
- if(phase!=="question")return;emotion=accepted?"happy":"calm";start=performance.now();reactionTime=0;result.dataset.outcome=accepted?"yes":"no";
- $("resultTitle").textContent=accepted?"YES!":"That's okay.";
- $("resultLine").textContent=accepted?"I knew it!":"Thank you for being honest.";
- show("result");wall.hidden=!accepted;if(accepted)fillWall();else wall.replaceChildren();$("resultTitle").focus({preventScroll:true});refresh();if(accepted)confetti();
+function finishYes(){
+ if(phase!=="question")return;
+ emotion="happy";start=performance.now();reactionTime=0;
+ question.classList.remove("takeover");
+ $("resultTitle").textContent="YES!";
+ $("resultLine").textContent="I knew it!";
+ show("result");wall.hidden=false;fillWall();$("resultTitle").focus({preventScroll:true});refresh();confetti();
 }
-function reset(){stopLoop();stopConfetti();wall.replaceChildren();wall.hidden=true;role=null;other=null;clicks=0;emotion="neutral";show("choose");previews();$("chooseTitle").focus({preventScroll:true});}
+function reset(){stopLoop();stopConfetti();wall.replaceChildren();wall.hidden=true;role=null;other=null;clicks=0;emotion="neutral";applyButtons(0);show("choose");previews();$("chooseTitle").focus({preventScroll:true});}
 $("chooseHim").addEventListener("click",()=>begin("him"));$("chooseHer").addEventListener("click",()=>begin("her"));
-$("back").addEventListener("click",reset);yes.addEventListener("click",()=>finish(true));no.addEventListener("click",reject);$("decline").addEventListener("click",()=>finish(false));$("replay").addEventListener("click",reset);
+$("back").addEventListener("click",reset);yes.addEventListener("click",finishYes);no.addEventListener("click",reject);$("replay").addEventListener("click",reset);
 document.addEventListener("pointermove",e=>{if(phase!=="question"||e.pointerType!=="mouse"||motion.matches)return;const rect=avatar.getBoundingClientRect();gaze={x:U.clamp((e.clientX-rect.left-rect.width/2)/32,-5,5),y:U.clamp((e.clientY-rect.top-rect.height*.42)/45,-3,3)};},{passive:true});
 document.documentElement.addEventListener("pointerleave",()=>{gaze={x:0,y:0};},{passive:true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&phase!=="choose"){e.preventDefault();reset();}});
-window.addEventListener("resize",()=>{if(phase==="result"&&result.dataset.outcome==="yes")fillWall();render();},{passive:true});
+window.addEventListener("resize",()=>{if(phase==="result")fillWall();render();},{passive:true});
 motion.addEventListener("change",()=>{if(motion.matches)stopConfetti();refresh();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){stopLoop();stopConfetti();}else refresh();});
 previews();

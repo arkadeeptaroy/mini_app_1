@@ -8,8 +8,8 @@ A dependency-free front-end experiment in procedural character animation, event-
 
 | Layer | Implementation |
 | --- | --- |
-| Rendering | Canvas 2D procedural character rigs with shaded anatomy, layered facial geometry, textures and independent accessories. |
-| State model | Explicit selection, interaction and terminal views; deterministic role mapping and expression-state progression. |
+| Rendering | Canvas 2D stylised character rendering with layered geometry, radial shading, independent accessories and parameterised facial expressions. |
+| State model | Explicit selection, interaction and terminal views; deterministic role mapping, expression-state progression and responsive control-state transitions. |
 | Animation | requestAnimationFrame-driven facial geometry, blinking, body motion, tear effects and articulated limbs; CSS transitions for interface elements. |
 | Pointer input | Pointer Events with bounded gaze tracking; keyboard and touch input use semantic controls. |
 | Canvas | Device-pixel-ratio-aware avatar and particle rendering; loops stop in hidden documents or reduced-motion mode. |
@@ -94,6 +94,6 @@ Install [Node.js](https://nodejs.org/) 18 or later, open a terminal in the proje
 node --test tests/interaction.test.cjs
 ```
 
-The test suite checks viewport geometry, button sizing, role mapping and expression-state progression. No npm dependencies are required.
+The test suite checks viewport geometry, button sizing, role mapping, monotonic sizing, terminal-state boundaries and renderer geometry. No npm dependencies are required.
 
 All rights reserved; see [LICENSE](LICENSE).

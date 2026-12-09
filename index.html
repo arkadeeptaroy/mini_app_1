@@ -11,10 +11,10 @@
 <title>Canvas Interaction Experiment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=canvas-role-3">
-<script defer src="interaction-utils.js?v=canvas-role-3"></script>
-<script defer src="avatar.js?v=canvas-role-3"></script>
-<script defer src="app.js?v=canvas-role-3"></script>
+<link rel="stylesheet" href="styles.css?v=plush-takeover-4">
+<script defer src="interaction-utils.js?v=plush-takeover-4"></script>
+<script defer src="avatar.js?v=plush-takeover-4"></script>
+<script defer src="app.js?v=plush-takeover-4"></script>
 </head>
 <body>
 <main class="shell" id="app">
@@ -39,12 +39,11 @@
     <p id="dialogue" class="dialogue" aria-live="polite" aria-atomic="true"></p>
     <h1 id="questionTitle" tabindex="-1">Do you love me?</h1>
     <div class="answer-zone">
-      <button class="answer yes" id="yes" type="button">Yes!</button>
-      <button class="answer no" id="no" type="button">No</button>
+      <button class="answer yes" id="yes" type="button"><span>Yes!</span></button>
+      <button class="answer no" id="no" type="button"><span>No</span></button>
     </div>
-    <button class="decline" id="decline" type="button">No, really</button>
   </section>
-  <section id="resultScreen" class="result-screen" aria-labelledby="resultTitle" hidden>
+  <section id="resultScreen" class="result-screen" data-outcome="yes" aria-labelledby="resultTitle" hidden>
     <div class="yes-wall" id="yesWall" aria-hidden="true"></div>
     <div class="result-content">
       <canvas id="resultAvatar" class="result-avatar" aria-hidden="true" width="320" height="340"></canvas>

@@ -16,8 +16,18 @@ test('tiny viewports do not produce negative or NaN coordinates',()=>{
  const p=U.randomPosition({x:0,y:0,w:24,h:20},80,44,()=>.5);
  assert.deepEqual(p,{x:0,y:0});
 });
-test('button growth is bounded; evasion ends',()=>{
- for(let n=0;n<=100;n++){const s=U.buttonSizes(n);assert.ok(s.yes<=2.45&&s.no>=.82);assert.equal(s.dodge,n>=5&&n<10);}
+test('eight progressive states grow the affirmative control and shrink the other control',()=>{
+ let prev=U.buttonState(0);
+ for(let n=1;n<=8;n++){
+  const s=U.buttonState(n);
+  assert.ok(s.yesWidth>=prev.yesWidth);
+  assert.ok(s.yesFont>=prev.yesFont);
+  assert.ok(s.noScale<prev.noScale);
+  assert.equal(s.takeover,n===8);
+  assert.equal(s.noVisible,n<8);
+  prev=s;
+ }
+ assert.deepEqual(U.buttonState(100),U.buttonState(8));
 });
 
 test('role selection shows the counterpart',()=>{
@@ -41,4 +51,11 @@ test('every repeated interaction changes expression and dialogue',()=>{
 });
 test('each role has distinct dialogue',()=>{
  for(let n=0;n<=11;n++)assert.notEqual(U.reactionAt(n,'him').line,U.reactionAt(n,'her').line);
+});
+
+test('renderer draws every expression for both role palettes without invalid geometry',()=>{
+ const R=require('../avatar.js'),gradient={addColorStop(){}};
+ const checked=()=>{};
+ const canvas={clearRect:checked,save:checked,restore:checked,translate:checked,scale:checked,rotate:checked,beginPath:checked,fill:checked,stroke:checked,moveTo:checked,lineTo:checked,quadraticCurveTo:checked,bezierCurveTo:checked,closePath:checked,ellipse(x,y,rx,ry){assert.ok(Number.isFinite(rx)&&Number.isFinite(ry)&&rx>0&&ry>0);},createRadialGradient(x1,y1,r1,x2,y2,r2){assert.ok(r1>=0&&r2>0);return gradient;}};
+ for(const role of ['him','her'])for(const state of R.expressions){R.drawAvatar(canvas,320,340,role,state,1.3,{x:4,y:-2},.4,false);R.drawAvatar(canvas,320,340,role,state,0,{x:0,y:0},0,true);}
 });
