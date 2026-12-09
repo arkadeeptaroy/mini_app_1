@@ -4,7 +4,7 @@
  function assetFor(role,state){
   if(!["him","her"].includes(role))throw new RangeError("Unknown character");
   const index=Object.prototype.hasOwnProperty.call(FRAMES,state)?FRAMES[state]:null;
-  return {src:"assets/"+role+(index===null?".webp":"-expressions.webp")+"?v=raster-plush-5",sprite:index!==null,index,col:index===null?0:index%3,row:index===null?0:Math.floor(index/3)};
+  return {src:"assets/"+role+(index===null?".webp":"-expressions.webp")+"?v=raster-white-6",sprite:index!==null,index,col:index===null?0:index%3,row:index===null?0:Math.floor(index/3)};
  }
  function setAvatar(el,role,state){
   const f=assetFor(role,state),img=el.querySelector("img");

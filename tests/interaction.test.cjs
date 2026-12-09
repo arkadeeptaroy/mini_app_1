@@ -66,8 +66,17 @@ test('DOM sprite switches the asset and frame',()=>{
  const img={getAttribute:k=>attrs[k],setAttribute:(k,v)=>attrs[k]=v};
  const el={dataset:{},querySelector:()=>img,style:{setProperty:(k,v)=>props[k]=v}};
  R.setAvatar(el,'her','teary');assert.equal(el.dataset.sprite,'true');
- assert.equal(attrs.src,'assets/her-expressions.webp?v=raster-plush-5');
+ assert.equal(attrs.src,'assets/her-expressions.webp?v=raster-white-6');
  assert.equal(parseFloat(props['--sprite-x']),-100/3);assert.equal(parseFloat(props['--sprite-y']),-200/3);
  R.setAvatar(el,'him','neutral');assert.equal(el.dataset.sprite,'false');
- assert.equal(attrs.src,'assets/him.webp?v=raster-plush-5');
+ assert.equal(attrs.src,'assets/him.webp?v=raster-white-6');
+});
+
+test('affirmative completion stays in the existing question view',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ const app=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+ assert.doesNotMatch(html,/id="resultScreen"|id="yesWall"|id="resultAvatar"/);
+ assert.match(app,/show\("accepted"\)/);
+ assert.doesNotMatch(app,/fillWall\(|show\("result"\)/);
 });

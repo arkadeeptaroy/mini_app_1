@@ -9,7 +9,7 @@ A dependency-free front-end experiment in raster sprite animation, event-based U
 | Layer | Implementation |
 | --- | --- |
 | Rendering | Transparent WebP portraits and two 3×3 expression atlases rendered through native image elements and CSS clipping. |
-| State model | Explicit selection, interaction and terminal views; deterministic role mapping, expression-state progression and responsive control-state transitions. |
+| State model | Selection and interaction views with an in-place terminal state; deterministic role mapping, expression-state progression and responsive control-state transitions. |
 | Animation | CSS keyframes, state-based atlas selection and composited transforms, with reduced-motion support. |
 | Pointer input | Semantic controls supporting keyboard, touch and mouse input. |
 | Canvas | Device-pixel-ratio-aware particle rendering; animation stops in hidden documents or reduced-motion mode. |
@@ -20,7 +20,7 @@ A dependency-free front-end experiment in raster sprite animation, event-based U
 ## Architecture
 
 - `index.html` — semantic view structure, native images, controls and particle canvas.
-- `styles.css` — responsive layouts, control transitions and terminal typography.
+- `styles.css` — responsive layouts, uniform image matte and control transitions.
 - `app.js` — DOM events, role routing, state transitions and rendering lifecycle.
 - `avatar.js` — raster asset mapping, atlas coordinates and DOM sprite updates.
 - `assets/` — transparent WebP portraits and expression atlases.
